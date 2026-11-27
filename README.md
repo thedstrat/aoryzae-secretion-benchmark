@@ -10,7 +10,7 @@ A curated dataset of published *Aspergillus oryzae* secretion-engineering experi
 
 The difficulty is that the pathway is tuned for the fungus's own proteins. A foreign protein can be degraded by native proteases, misrouted to the vacuole for disposal, or limited by the cell's capacity to fold it. Host engineering addresses this: delete a protease, shut off a degradation route, change how the product gene is expressed, then measure the effect on yield.
 
-This dataset collects those experiments from the literature, pairing each genetic change with its measured production outcome and the control strain that outcome should be read against. The protein being produced is referred to throughout as the **cargo**, standard usage for anything moved through the secretory pathway; the cargoes here are chymosin, human lysozyme, and AmyB-EGFP (a fluorescent reporter fused to the native alpha-amylase carrier). Every value is traceable to the figure or table it came from, and effects on the organism are recorded alongside yield, since an edit that raises production while impairing growth or sporulation carries a real cost.
+This dataset collects those experiments from the literature, pairing each genetic change with its measured production outcome and the control strain that outcome should be read against. The protein being produced is referred to throughout as the **cargo**, standard usage for anything moved through the secretory pathway; the cargoes here include chymosin, human lysozyme, and AmyB-EGFP (a fluorescent reporter fused to the native alpha-amylase carrier), among others listed in the `cargo` column of `experiments.csv`. Every value is traceable to the figure or table it came from, and effects on the organism are recorded alongside yield, since an edit that raises production while impairing growth or sporulation carries a real cost.
 
 ### Table structure
 
@@ -217,13 +217,12 @@ The rules followed when curating a paper into these tables. They are worth readi
 
 ### Papers to assess
 
-- Huang 2026 (chsY) — morphology edit, 52% more lipase. Fills the empty morphology branch.
-- Antoniel 2026 (msnA/crzA) — in studies.csv, not curated.
+- Huang 2026 (chsY) — morphology edit, 52% more lipase. In studies.csv, not curated.
 - Kitamoto 2015 — in scope, identifiers unverified.
 - Arnau/Hansen 2025 — host edits behind the GRAS beta-lactoglobulin strain.
-- Chutrakul 2025 (AoprtR), Nemoto 2009 (AUT1), Yaver 2000, Maruyama 2008 — all need a scope check before curating.
+- Chutrakul 2025 (AoprtR), Maruyama 2008 — both need a scope check before curating.
 - 21st.BIO patent WO2025133003A2 — needs a patent source type first.
-- Two morphology papers — α-1,3-glucan/GAG deletion, 2026 hydrophobin preprint.
+- Ichikawa 2022 (α-1,3-glucan/GAG deletion, bioreactor) and Susukida 2026 (rolA hydrophobin) — in studies.csv, not curated.
 
 ### Expand explore.ipynb
 
