@@ -4,9 +4,17 @@
 
 A curated dataset of published *Aspergillus oryzae* secretion-engineering experiments, pairing genetic interventions with measured protein-production outcomes for benchmarking secretion-aware and strain-engineering models.
 
-![Research coverage by editing strategy and target protein, and fold change in output by strategy](figures/overview_visual.png)
+### Research coverage
 
-**Left:** how many experiments have tried each editing strategy against each target protein. The empty cells are the gaps in the literature. **Right:** every curated fold change, one dot per measurement, grouped by strategy with a median bar. Each dot is measured against its own experiment's control, and those controls are different strains at different baselines, so the dots show the spread of reported effects rather than a like-for-like ranking of strategies. Both panels are redrawn from the CSVs by [`notebooks/overview_visual.ipynb`](notebooks/overview_visual.ipynb).
+![Experiments per gene-editing strategy and protein produced](figures/research_coverage.png)
+
+### Reported protein-production improvements
+
+![Fold change in target-protein output by gene-editing strategy](figures/production_improvements.png)
+
+Each dot represents a reported change relative to its experimental control. Results across different proteins and conditions are not necessarily directly comparable.
+
+Source code for both charts: [`notebooks/overview_visual.ipynb`](notebooks/overview_visual.ipynb).
 
 ## Background
 
@@ -193,7 +201,7 @@ The rules followed when curating a paper into these tables. They are worth readi
 
 `notebooks/explore.ipynb` is a read-only tour of the four tables: what the field has tried, whether a gene has been knocked out before, experiments that changed more than one gene, and effect sizes by strategy. It also spells out what the dataset cannot answer yet. Needs pandas.
 
-`notebooks/overview_visual.ipynb` draws the two-panel figure at the top of this page and writes it to `figures/overview_visual.png`. Re-run it after curating a paper and the figure picks the new rows up. Needs pandas, matplotlib, and seaborn.
+`notebooks/overview_visual.ipynb` draws the two charts at the top of this page and writes them to `figures/research_coverage.png` and `figures/production_improvements.png`. Re-run it after curating a paper and the charts pick the new rows up. Needs pandas, matplotlib, and seaborn.
 
 ## Validating the data
 
