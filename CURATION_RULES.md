@@ -120,6 +120,42 @@ about this document.
 
 ---
 
+## Research integrity
+
+The objective is an accurate, representative dataset, not one that
+supports a hypothesis or maximizes the number of positive
+interventions.
+
+**Search neutrally.** Never put an expected fold change, effect
+direction or conclusion into a search query. Search by organism, gene,
+intervention, protein and method. A query written to find a result
+will find it.
+
+**Apply the gates blind to the outcome.** Eligibility turns on whether
+a secreted protein was measured against a control, never on which way
+the number went or how useful the result would be. Do not loosen a
+gate for a striking finding or tighten it against an inconvenient one.
+
+**Anchor on schema, never on findings.** Reuse existing vocabulary
+values, identifier patterns and `measured_what` strings so rows stay
+comparable (Rule 6). Do not let a gene's effect in an earlier paper,
+or what the biology predicts, shape what you extract from a new one. A
+gene that raised production in one study is not expected to in the
+next.
+
+**Audit for completeness before finalizing.** Reconcile the draft rows
+against every eligible arm and outcome in the paper. State which arms
+were left out and why, and name any supplementary material you could
+not reach. An eligible arm silently dropped is as much an error as a
+wrong number.
+
+Rules 8, 10, 11 and 13 carry the rest: never fill a missing value from
+plausibility, keep null and unchanged results, mark what is unreadable
+rather than guessing it, and check every number against the source
+rather than a search snippet or a summary.
+
+---
+
 ## Rule 1: does this paper belong here?
 
 This is a small, trustworthy benchmark of how engineering *A. oryzae*
