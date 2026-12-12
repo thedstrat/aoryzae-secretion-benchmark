@@ -88,3 +88,13 @@ MIYAZAWA2016_QUINTUPLE_CUTL1_YPM,TODO,amyG,change_shape,deletion,amyDΔamyGΔ::a
 MIYAZAWA2016_AGS_CUTL1_YPDS,TODO,agsA,change_shape,deletion,agsAΔ::loxP
 MIYAZAWA2016_AGS_CUTL1_YPDS,TODO,agsB,change_shape,deletion,agsBΔ::loxP
 MIYAZAWA2016_AGS_CUTL1_YPDS,TODO,agsC,change_shape,deletion,agsCΔ::loxP
+ICHIKAWA2022_AG,TODO,agsA,change_shape,deletion,agsA::loxP
+ICHIKAWA2022_AG,TODO,agsB,change_shape,deletion,agsB::loxP
+ICHIKAWA2022_AG,TODO,agsC,change_shape,deletion,agsC::loxP
+ICHIKAWA2022_GAG,TODO,sphZ,change_shape,deletion,sphZugeZ::adeA
+ICHIKAWA2022_GAG,TODO,ugeZ,change_shape,deletion,sphZugeZ::adeA
+ICHIKAWA2022_AG_GAG,TODO,agsA,change_shape,deletion,agsA::loxP
+ICHIKAWA2022_AG_GAG,TODO,agsB,change_shape,deletion,agsB::loxP
+ICHIKAWA2022_AG_GAG,TODO,agsC,change_shape,deletion,agsC::loxP
+ICHIKAWA2022_AG_GAG,TODO,sphZ,change_shape,deletion,sphZugeZ::adeA
+ICHIKAWA2022_AG_GAG,TODO,ugeZ,change_shape,deletion,sphZugeZ::adeA
