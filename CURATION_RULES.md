@@ -462,6 +462,11 @@ permission to change historical rows without checking the sources.
 
 - `YOON2011_001` may have taken its control value from Yoon 2009. Check
   against Rule 13.
+- `JIN2007_007` stores a control of 15.6 mg/L back-calculated from the
+  stated 63% increase, while the Fig. 5 control bar reads about 13.8.
+  Whether 25.4 is printed in the paper or was itself read from the
+  figure decides which is better evidence, and `JIN2007_009`'s 1.03x
+  moves to about 1.16x if the bar read wins.
 - Some YOON2013 Fig. 4A notes say "(max)", though that figure shows day
   4 rather than a demonstrated maximum across time.
 - Some Hoang control outcomes appear to repeat one measurement under
