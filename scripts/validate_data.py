@@ -28,11 +28,21 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 ARMS = {"control", "modified"}
 
 # culture_format is a closed vocabulary like the ones below, but it is checked
-# as an error rather than a warning: the three values describe kinds of vessel,
-# a fixed set that a new paper does not extend the way a new host phenotype or
-# assay unit does. TODO is allowed and is the right value wherever the
-# conditions text names no vessel - a working volume does not imply one.
-CULTURE_FORMATS = {"microplate", "flask", "bioreactor", "TODO"}
+# as an error rather than a warning: the three vessel values describe kinds of
+# vessel, a fixed set that a new paper does not extend the way a new host
+# phenotype or assay unit does. Blank is rejected along with anything
+# undeclared, because an empty cell reads as "no vessel" rather than "not
+# established".
+#
+# The two non-vessel values are not interchangeable, and neither is a format:
+#   not_reported - the primary source has been read and names no production
+#                  vessel for this experiment.
+#   TODO         - the source has not been checked, is inaccessible, is
+#                  ambiguous, or needs further verification.
+# Never derive a format from working volume, agitation, medium, lab convention
+# or a different experiment in the same paper, and never count two
+# not_reported or two TODO rows as a matching format.
+CULTURE_FORMATS = {"microplate", "flask", "bioreactor", "not_reported", "TODO"}
 
 # The vocabularies the README declares, which is where they are defined for a
 # reader. They are listed again here so a term that reaches the CSVs without

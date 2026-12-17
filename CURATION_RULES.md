@@ -242,12 +242,33 @@ multi-gene strain. Nemoto 2009's hairpin against `amyB` exon 9 silences
 `arm`, `host_effect`, `gene_role`, `edit_type` and `culture_format` use
 short tokens from existing vocabularies. **Never prose.**
 
-`culture_format` is one of `microplate`, `flask` or `bioreactor`, and
-`TODO` wherever the `conditions` text names no vessel. Never read a
-format off a working volume: 20 mL and 100 mL cultures are almost
-certainly shake flasks in these papers, and recording that is
-plausibility-filling, not curation. Working volume, agitation and
-feeding mode stay in `conditions` and get no column of their own.
+`culture_format` is one of `microplate`, `flask`, `bioreactor`,
+`not_reported` or `TODO`. The first three need the paper to name the
+vessel the culture grew in. Never read a format off anything else:
+20 mL and 100 mL cultures are almost certainly shake flasks in these
+papers, and recording that is plausibility-filling, not curation.
+Working volume, agitation speed, medium, feeding mode and laboratory
+convention stay in `conditions` or out of the dataset, and none of them
+establishes a vessel. Neither does a vessel named for something other
+than the production culture: an assay plate, a microscopy dish and a
+tube used to spin down samples are not where the fungus was grown.
+Neither does a vessel named for a different experiment in the same
+paper, however adjacent. Miyazawa 2016 grew its YPD cultures in 200-mL
+flasks; that capacity does not transfer to Miyazawa 2019's cutL1
+production, which states flask culture without a size.
+
+The last two are not interchangeable, and neither is a format:
+
+- `not_reported` — the methods, results and figure captions have been
+  read for this experiment and identify no production vessel.
+- `TODO` — not established: the source has not been checked, could not
+  be obtained, is ambiguous, or needs further verification.
+
+This is the same split Rule 11 draws between blank and `TODO` in
+`outcomes.value`. Choosing `not_reported` is a claim that somebody
+looked, so record where that reading happened; `docs/` holds the
+verification log. Where no one has looked yet, `TODO` is the honest
+value and the cheap one to correct later.
 
 Use an existing value wherever one fits. If none does, propose a new
 one, flag it explicitly in your output, and note that the README
@@ -378,9 +399,15 @@ measured by the same `assay`, so it carries that measurement's meaning
 with it, and it carries its vessel too: a multiple won in a fed, aerated
 bioreactor is not the same achievement as the same multiple won in a
 microplate well. Check both before comparing or ranking fold changes
-across rows. Matching on both does not make two experiments comparable
-either, since volume, oxygen transfer, duration, medium and feeding
-still differ; it only rules out the coarsest mismatch.
+across rows.
+
+Matching units and known formats are necessary but not sufficient.
+Agreeing on both does not make two experiments comparable, since volume,
+oxygen transfer, duration, medium and feeding still differ; it only
+rules out the coarsest mismatch. And an unknown format is not a match:
+two `not_reported` values, or two `TODO` values, establish nothing about
+either vessel, least of all that the two were alike. A format-matched
+comparison excludes them rather than grouping them.
 
 A control's `vs_control` is `1.0x` by definition. Record its actual
 value when the source provides one; a relative reporter control can have
