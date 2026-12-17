@@ -27,6 +27,13 @@ from build_edited_genes import COLUMN as EDITED_GENES, column_for
 DATA = Path(__file__).resolve().parent.parent / "data"
 ARMS = {"control", "modified"}
 
+# culture_format is a closed vocabulary like the ones below, but it is checked
+# as an error rather than a warning: the three values describe kinds of vessel,
+# a fixed set that a new paper does not extend the way a new host phenotype or
+# assay unit does. TODO is allowed and is the right value wherever the
+# conditions text names no vessel - a working volume does not imply one.
+CULTURE_FORMATS = {"microplate", "flask", "bioreactor", "TODO"}
+
 # The vocabularies the README declares, which is where they are defined for a
 # reader. They are listed again here so a term that reaches the CSVs without
 # reaching the README gets noticed; adding one is a maintainer decision
@@ -348,6 +355,12 @@ def main(strict=False):
         ("outcomes.csv: arm is 'control' or 'modified' on every row",
             rows_failing(outcomes, "arm", lambda v: v in ARMS,
                          "is '{}', expected control or modified", "outcome_id")),
+
+        ("experiments.csv: culture_format is a declared value on every row",
+            rows_failing(experiments, "culture_format",
+                         lambda v: v in CULTURE_FORMATS,
+                         "is '{}', expected one of "
+                         + ", ".join(sorted(CULTURE_FORMATS)), "experiment_id")),
 
         ("experiments.csv: every experiment has at least one outcomes row",
             rows_failing(experiments, "experiment_id", lambda v: v in measured,

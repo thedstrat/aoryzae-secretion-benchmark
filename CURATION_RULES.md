@@ -239,8 +239,15 @@ multi-gene strain. Nemoto 2009's hairpin against `amyB` exon 9 silences
 
 ## Rule 6: controlled vocabularies
 
-`arm`, `host_effect`, `gene_role` and `edit_type` use short tokens from
-existing vocabularies. **Never prose.**
+`arm`, `host_effect`, `gene_role`, `edit_type` and `culture_format` use
+short tokens from existing vocabularies. **Never prose.**
+
+`culture_format` is one of `microplate`, `flask` or `bioreactor`, and
+`TODO` wherever the `conditions` text names no vessel. Never read a
+format off a working volume: 20 mL and 100 mL cultures are almost
+certainly shake flasks in these papers, and recording that is
+plausibility-filling, not curation. Working volume, agitation and
+feeding mode stay in `conditions` and get no column of their own.
 
 Use an existing value wherever one fits. If none does, propose a new
 one, flag it explicitly in your output, and note that the README
@@ -364,6 +371,16 @@ timepoint nobody has read yet, blank where it gives none at all.
 Keep `unit` and `vs_control` populated where supported. The unit
 identifies the measurement type even when `value` is empty. Use `TODO`
 for an unresolved fold change rather than inventing one.
+
+`vs_control` is only comparable within a unit, and within a culture
+format. A fold change is a ratio of two numbers in the same `unit`,
+measured by the same `assay`, so it carries that measurement's meaning
+with it, and it carries its vessel too: a multiple won in a fed, aerated
+bioreactor is not the same achievement as the same multiple won in a
+microplate well. Check both before comparing or ranking fold changes
+across rows. Matching on both does not make two experiments comparable
+either, since volume, oxygen transfer, duration, medium and feeding
+still differ; it only rules out the coarsest mismatch.
 
 A control's `vs_control` is `1.0x` by definition. Record its actual
 value when the source provides one; a relative reporter control can have
