@@ -98,3 +98,7 @@ ICHIKAWA2022_AG_GAG,TODO,agsB,change_shape,deletion,agsB::loxP
 ICHIKAWA2022_AG_GAG,TODO,agsC,change_shape,deletion,agsC::loxP
 ICHIKAWA2022_AG_GAG,TODO,sphZ,change_shape,deletion,sphZugeZ::adeA
 ICHIKAWA2022_AG_GAG,TODO,ugeZ,change_shape,deletion,sphZugeZ::adeA
+SUSUKIDA2026_ROLA_WT_FLASK,AO090020000588,rolA,change_shape,disruption,ΔrolA::adeA
+SUSUKIDA2026_ROLA_AGGAG_FLASK,AO090020000588,rolA,change_shape,disruption,ΔrolA::adeA
+SUSUKIDA2026_ROLA_AGGAG_4L,AO090020000588,rolA,change_shape,disruption,ΔrolA::adeA
+SUSUKIDA2026_ROLA_AGGAG_200L,AO090020000588,rolA,change_shape,disruption,ΔrolA::adeA
