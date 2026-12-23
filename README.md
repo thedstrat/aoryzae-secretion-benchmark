@@ -236,7 +236,6 @@ The rules followed when curating a paper into these tables. They are worth readi
 - Arnau/Hansen 2025 — host edits behind the GRAS beta-lactoglobulin strain.
 - Chutrakul 2025 (AoprtR), Maruyama 2008 — both need a scope check before curating.
 - 21st.BIO patent WO2025133003A2 — needs a patent source type first.
-- Susukida 2026 (rolA hydrophobin) — in studies.csv, not curated.
 
 ### Expand explore.ipynb
 
