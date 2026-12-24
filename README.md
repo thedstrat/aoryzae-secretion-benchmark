@@ -72,6 +72,7 @@ Repeating the same comparison is not. Labs usually build several strains carryin
 | `cargo` | The protein the fungus was engineered to produce and secrete ("cargo" is standard usage for anything moved through the secretory pathway). |
 | `construct` | The DNA design used to express the cargo, written as the paper writes it: the promoter, any carrier protein the cargo is fused to, the cleavage site, the terminator, and the selection marker. |
 | `conditions` | How the fungus was grown, one string in fixed order: medium, starting pH (with the pH it drifted to, if reported), volume, temperature, inoculum, duration. Production numbers only compare between strains grown the same way. `5x DPY, pH 5.5 (5.3 by d4), 20 mL, 30C, 2e5 conidia, 3-6 d` reads as: five-times-strength DPY broth, pH 5.5 falling to 5.3 by day 4, 20 mL, 30 degrees C, inoculated with 200,000 spores, sampled days 3-6. |
+| `culture_format` | The kind of vessel the culture was grown in: `microplate`, `flask` or `bioreactor` where the paper names one for that experiment, `not_reported` where it has been read and names none, `TODO` where it has not been settled. Values and the difference between the last two are in the table below. Never read off a working volume, agitation speed, medium or laboratory convention, however strongly they hint, and never borrowed from another experiment in the same paper; those details stay in `conditions`. Matching formats do not make two experiments comparable, because working volume, oxygen transfer, agitation, duration, medium and feeding mode still differ between them. What this column does is mark when two numbers came out of different *kinds* of vessel, which is a gap no fold change absorbs. |
 | `host_effect` | Reported qualitative effect of the intervention on the fungus itself, such as growth, sporulation, or morphology. Kept to a short standard value so the column can be filtered: `no_reported_defect`, `conidiation_impaired`, `conidiation_reduced`, `conidiation_largely_restored`, `alkaline_growth_defect`, `cell_wall_weakened`, `not_reported`. Numeric phenotype measurements belong in `outcomes`. |
 | `notes` | Experiment-specific caveats or context needed to interpret the result. Facts that apply to the whole paper live in `studies.csv` `notes` instead. |
 
@@ -88,6 +89,18 @@ The `host_effect` values:
 | `alkaline_growth_defect` | Unable to grow under the tested alkaline conditions. |
 | `cell_wall_weakened` | Measurably more sensitive to agents that attack the cell wall. |
 | `not_reported` | The paper reports no relevant host phenotype. Host effects are never inferred. |
+
+The `culture_format` values:
+
+| Value | Meaning |
+| --- | --- |
+| `microplate` | Wells on a plate. |
+| `flask` | A shake flask. The capacity, where the paper gives one, goes in `conditions` and is never carried over from another experiment. |
+| `bioreactor` | A stirred, instrumented vessel, including one its paper calls a fermentor. |
+| `not_reported` | The paper's methods, results and figure captions have been read for this experiment and identify no production vessel. Not a claim that the culture had no vessel, and not a format: two `not_reported` rows do not match each other. |
+| `TODO` | Not established: the source has not been checked, could not be obtained, is ambiguous, or needs further verification. Two `TODO` rows do not match each other either. |
+
+The split between the last two is the same one `outcomes.value` draws between blank and `TODO`: `not_reported` records that somebody looked and the paper is silent, `TODO` records that the question is still open. Only a named production vessel earns one of the first three. Assay plates, microscopy dishes and the vessels used to process samples are not production vessels, so a paper mentioning those still reads `not_reported` unless it names the vessel the culture itself grew in.
 
 Where a fact belongs:
 
@@ -160,7 +173,9 @@ One row per measured result for one experimental arm or strain.
 
 Reading one row: `78.0 | mg/L | Highest secreted CHY yield reported | 2.9x` means the strain reached a maximum chymosin yield of 78.0 mg/L, 2.9 times what its control produced.
 
-`vs_control` is only comparable within a unit. A fold change is a ratio of two numbers in the same `unit`, measured by the same `assay`, so it carries that measurement's meaning with it: a `1.97x` on `AU` reporter fluorescence says the signal doubled, not that twice as much protein was secreted, and it cannot be ranked against a `1.3x` on an `mg/L` titer. Check `unit` before comparing or averaging fold changes across rows.
+`vs_control` is only comparable within a unit, and within a culture format. A fold change is a ratio of two numbers in the same `unit`, measured by the same `assay`, so it carries that measurement's meaning with it: a `1.97x` on `AU` reporter fluorescence says the signal doubled, not that twice as much protein was secreted, and it cannot be ranked against a `1.3x` on an `mg/L` titer. Check `unit` before comparing or averaging fold changes across rows, and check `experiments.culture_format` too: a titer from a fed, aerated bioreactor and one from a static microplate well are not two readings of the same quantity.
+
+Matching units and known formats are necessary but not sufficient. They rule out the coarsest mismatch; working volume, oxygen transfer, agitation, duration, medium and feeding mode still differ, so two rows agreeing on both are still not interchangeable. And an unknown format is not a match: two `not_reported` values, or two `TODO` values, say nothing was established about either vessel, not that the two vessels were alike. A format-matched analysis has to exclude them rather than group them, which is why they are two distinct values and not one empty cell.
 
 One row = one measurement. A strain with both a yield and a growth measurement gets two rows, distinguished by `measured_what`, never one row holding two values. No column flags which rows are "the result" and which are side effects; `measured_what` already says what each measured.
 
@@ -197,6 +212,8 @@ The rules followed when curating a paper into these tables. They are worth readi
 
 `CURATION_RULES.md` is the long version: the checklist someone works through when adding a paper, including how to tell one experiment from two and when to leave a number out rather than estimate it.
 
+`docs/` holds verification logs: a record of what was checked against the primary sources, for fields where the CSV cell alone does not show whether anybody looked. [`docs/culture_format_verification.md`](docs/culture_format_verification.md) is the log for `culture_format`.
+
 ## Notebooks: explore the data
 
 `notebooks/explore.ipynb` is a read-only tour of the four tables: what the field has tried, whether a gene has been knocked out before, experiments that changed more than one gene, and effect sizes by strategy. It also spells out what the dataset cannot answer yet. Needs pandas.
@@ -210,6 +227,7 @@ The rules followed when curating a paper into these tables. They are worth readi
 - IDs are unique within each file
 - references between files point at rows that exist
 - `source_ref` and `arm` are filled in on every outcome row
+- `culture_format` holds one of the five declared values on every experiment row, blank included as a failure
 - every experiment has at least one gene row and one outcome row
 - `edited_genes_vs_control` in `experiments.csv` still agrees with `experiment_genes.csv`
 

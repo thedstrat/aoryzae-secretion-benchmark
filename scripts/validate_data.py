@@ -27,6 +27,23 @@ from build_edited_genes import COLUMN as EDITED_GENES, column_for
 DATA = Path(__file__).resolve().parent.parent / "data"
 ARMS = {"control", "modified"}
 
+# culture_format is a closed vocabulary like the ones below, but it is checked
+# as an error rather than a warning: the three vessel values describe kinds of
+# vessel, a fixed set that a new paper does not extend the way a new host
+# phenotype or assay unit does. Blank is rejected along with anything
+# undeclared, because an empty cell reads as "no vessel" rather than "not
+# established".
+#
+# The two non-vessel values are not interchangeable, and neither is a format:
+#   not_reported - the primary source has been read and names no production
+#                  vessel for this experiment.
+#   TODO         - the source has not been checked, is inaccessible, is
+#                  ambiguous, or needs further verification.
+# Never derive a format from working volume, agitation, medium, lab convention
+# or a different experiment in the same paper, and never count two
+# not_reported or two TODO rows as a matching format.
+CULTURE_FORMATS = {"microplate", "flask", "bioreactor", "not_reported", "TODO"}
+
 # The vocabularies the README declares, which is where they are defined for a
 # reader. They are listed again here so a term that reaches the CSVs without
 # reaching the README gets noticed; adding one is a maintainer decision
@@ -348,6 +365,12 @@ def main(strict=False):
         ("outcomes.csv: arm is 'control' or 'modified' on every row",
             rows_failing(outcomes, "arm", lambda v: v in ARMS,
                          "is '{}', expected control or modified", "outcome_id")),
+
+        ("experiments.csv: culture_format is a declared value on every row",
+            rows_failing(experiments, "culture_format",
+                         lambda v: v in CULTURE_FORMATS,
+                         "is '{}', expected one of "
+                         + ", ".join(sorted(CULTURE_FORMATS)), "experiment_id")),
 
         ("experiments.csv: every experiment has at least one outcomes row",
             rows_failing(experiments, "experiment_id", lambda v: v in measured,
